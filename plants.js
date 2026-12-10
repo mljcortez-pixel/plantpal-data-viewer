@@ -34,15 +34,13 @@ const updatedPlants = [
   }
 ];
 
-// map: get the names of all plants
+// map, filter, and reduce
 const names = updatedPlants.map((p) => p.name);
 
-// filter: find plants that need watering soon
 const thirsty = updatedPlants.filter(
   (p) => p.daysSinceWater >= p.every - 1
 );
 
-// reduce: calculate the total days since watering
 const total = updatedPlants.reduce(
   (sum, p) => sum + p.daysSinceWater,
   0
@@ -56,3 +54,25 @@ console.log(thirsty);
 
 console.log("\nTotal Days Since Watering:");
 console.log(total);
+
+// GitHub version: preserve the other plant dataset
+const githubPlants = [
+  { name: "Monstera", daysSinceWater: 6, every: 7 },
+  { name: "Snake Plant", daysSinceWater: 10, every: 14 },
+  { name: "Fern", daysSinceWater: 3, every: 3 },
+  { name: "Pothos", daysSinceWater: 5, every: 5 }
+];
+
+const [firstPlant] = githubPlants;
+
+console.log("\nGitHub Plant Dataset:");
+console.log("First plant:", firstPlant.name);
+console.log("All plant names:", githubPlants.map((p) => p.name));
+console.log(
+  "Thirsty plants:",
+  githubPlants.filter((p) => p.daysSinceWater >= p.every - 1)
+);
+console.log(
+  "Total days since water:",
+  githubPlants.reduce((sum, p) => sum + p.daysSinceWater, 0)
+);

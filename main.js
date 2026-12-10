@@ -15,3 +15,13 @@ plants.forEach((plant) => {
     `${plant.name}: ${remainingDays} day(s) until watering`
   );
 });
+
+const samplePlant = {
+  name: "Aloe Vera",
+  daysSinceWater: 4,
+  every: 10
+};
+
+console.log(
+  `${samplePlant.name} has ${daysLeft(samplePlant)} days left until watering.`
+);
