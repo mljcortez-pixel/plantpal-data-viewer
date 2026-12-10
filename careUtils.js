@@ -1,0 +1,1 @@
+export const daysLeft = (plant) => plant.every - plant.daysSinceWater;
