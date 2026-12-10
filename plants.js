@@ -13,7 +13,13 @@ const plants = [
     name: "Pothos",
     daysSinceWater: 4,
     every: 5
-  }
+  },
+  {
+    name: "Aloe Vera",
+    moistureLevel: 38,
+    moistureThreshold: 20,
+    daysSinceWater: 11
+}
 ];
 
 // Destructuring: get the first plant's information
