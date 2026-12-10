@@ -1,49 +1,58 @@
-// Local dataset: Food menu with sales information
-const menu = [
-  { item: "Burger", price: 80, sold: 12 },
-  { item: "Fries", price: 50, sold: 20 },
-  { item: "Siomai Rice", price: 60, sold: 25 },
-  { item: "Milk Tea", price: 90, sold: 15 },
-  { item: "Spaghetti", price: 70, sold: 8 },
+const plants = [
+  {
+    name: "Snake Plant",
+    moistureLevel: 28,
+    moistureThreshold: 30,
+    daysSinceWater: 8
+  },
+  {
+    name: "Peace Lily",
+    moistureLevel: 18,
+    moistureThreshold: 40,
+    daysSinceWater: 5
+  },
+  {
+    name: "Golden Pothos",
+    moistureLevel: 45,
+    moistureThreshold: 35,
+    daysSinceWater: 3
+  },
+  {
+    name: "Rubber Plant",
+    moistureLevel: 22,
+    moistureThreshold: 30,
+    daysSinceWater: 9
+  },
+  {
+    name: "Spider Plant",
+    moistureLevel: 15,
+    moistureThreshold: 25,
+    daysSinceWater: 7
+  }
 ];
 
-console.log("Food Menu:");
-console.log(menu.map((m) => m.item));
+// Question 1: What are the names of all registered plants?
+console.log("PlantPal Plant List:");
+console.log(plants.map((plant) => plant.name));
 
-console.log("Best Sellers:");
-console.log(menu.filter((m) => m.sold >= 15).map((m) => m.item));
-
-console.log(
-  "Total Sales:",
-  menu.reduce((sum, m) => sum + m.price * m.sold, 0)
+// Question 2: Which plants need watering?
+const plantsNeedingWater = plants.filter(
+  (plant) => plant.moistureLevel <= plant.moistureThreshold
 );
 
-console.log("Food Sales Report:");
-console.table(menu.map((m) => ({ ...m, sales: m.price * m.sold })));
+console.log("\nPlants That Need Watering:");
+console.log(plantsNeedingWater.map((plant) => plant.name));
 
-// GitHub dataset: Café ordering app
-const menuItems = [
-  { id: 1, name: "Iced Spanish Latte", category: "Coffee", price: 150, inStock: true },
-  { id: 2, name: "Matcha Cream Frappe", category: "Non-Coffee", price: 175, inStock: true },
-  { id: 3, name: "Butter Croissant", category: "Pastry", price: 95, inStock: false },
-  { id: 4, name: "Iced Americano", category: "Coffee", price: 115, inStock: true },
-  { id: 5, name: "Blueberry Cheesecake", category: "Pastry", price: 160, inStock: true }
-];
-
-console.log("\nCafé Digital Menu:");
-console.log(
-  menuItems.map((item) => `${item.name} (${item.category}) - ₱${item.price}`)
+// Question 3: What is the average moisture level of all plants?
+const totalMoisture = plants.reduce(
+  (total, plant) => total + plant.moistureLevel,
+  0
 );
 
-console.log("\nAvailable Coffees:");
-console.log(
-  menuItems.filter(
-    (item) => item.category === "Coffee" && item.inStock
-  )
-);
+const averageMoisture = totalMoisture / plants.length;
 
-const totalInStockValue = menuItems
-  .filter((item) => item.inStock)
-  .reduce((total, item) => total + item.price, 0);
+console.log("\nAverage Plant Moisture Level:", averageMoisture.toFixed(2) + "%");
 
-console.log("\nTotal Value of In-Stock Items:", `₱${totalInStockValue}`);
+// PlantPal Plant Care Report
+console.log("\nPlantPal Care Report:");
+console.table(plants);
